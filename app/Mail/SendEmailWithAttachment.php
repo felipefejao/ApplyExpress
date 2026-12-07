@@ -6,6 +6,7 @@ use App\Services\OllamaService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -66,7 +67,15 @@ class SendEmailWithAttachment extends Mailable
      */
     public function attachments(): array
     {
-        return [];
+        return collect([
+            'carta-apresentacao-psd.pdf',
+            'felipe-ap-silva.pdf',
+        ])
+            ->map(fn (string $file) => public_path($file))
+            ->filter(fn (string $path) => file_exists($path))
+            ->map(fn (string $path) => Attachment::fromPath($path))
+            ->values()
+            ->all();
     }
 
     private function getLanguagePrefix(): string

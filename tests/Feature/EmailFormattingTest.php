@@ -8,6 +8,7 @@ use App\Models\Vaga;
 use App\Models\Curriculo;
 use App\Jobs\SendUserEmailJob;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
@@ -15,7 +16,7 @@ class EmailFormattingTest extends TestCase
 {
     use DatabaseTransactions;
 
-    public function test_email_view_has_correct_formatting_and_no_attachments(): void
+    public function test_email_view_has_correct_formatting_and_attachments(): void
     {
         Mail::fake();
 
@@ -59,8 +60,10 @@ class EmailFormattingTest extends TestCase
 
         $mailable = new SendEmailWithAttachment($mailData);
 
-        // Assert no attachments
-        $this->assertEmpty($mailable->attachments());
+        // Assert the PDF attachments are included
+        $this->assertCount(2, $mailable->attachments());
+        $mailable->assertHasAttachment(Attachment::fromPath(public_path('carta-apresentacao-psd.pdf')));
+        $mailable->assertHasAttachment(Attachment::fromPath(public_path('felipe-ap-silva.pdf')));
 
         // Render the view to check content
         $body = view('email.application', ['data' => $mailData])->render();

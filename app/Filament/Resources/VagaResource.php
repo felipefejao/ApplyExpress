@@ -84,18 +84,13 @@ class VagaResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
-            ->defaultSort('created_at', 'desc')
+            ->defaultSort('enviado', 'desc')
             ->columns([
                 TextColumn::make('empresa')->sortable()->searchable(),
                 TextColumn::make('email')->sortable()->searchable(),
                 TextColumn::make('recrutador')->sortable()->searchable(),
                 TextColumn::make('cargo')->sortable()->searchable(),
-                TextColumn::make('slug')
-                    ->bulleted()
-                    ->sortable()
-                    ->searchable(),
                 TextColumn::make('language')->sortable()->searchable(),
-                Tables\Columns\BooleanColumn::make('is_public')->label('Pública')->sortable(),
                 Tables\Columns\BooleanColumn::make('enviado')->label('Enviado')->sortable(),
             ])
             ->filters([
